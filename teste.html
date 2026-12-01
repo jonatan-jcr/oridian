@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orixás e Vida — Oridian</title>
+
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --card-bg: #F8F3EA;             /* Fundo creme do card central */
+      --text-main: #231811;           /* Texto escuro principal */
+      --text-muted: #6B5546;          /* Texto secundário */
+      --title-blue: #283F66;          /* Tom azul escuro elegante do título */
+      --border-item: rgba(107, 85, 70, 0.18);
+      --accent: #B2582A;              /* Tom terracota do losango */
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Karla", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem 3rem 1rem;
+      position: relative;
+      color: var(--text-main);
+
+      /* ======================================================== */
+      /* FUNDO DE FOLHAS: Troque pela sua foto local (ex: 'folhas.jpg') */
+      /* ======================================================== */
+      background: 
+        linear-gradient(rgba(20, 30, 15, 0.60), rgba(20, 30, 15, 0.65)),
+        url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2000&auto=format&fit=crop') 
+        no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Barra Superior com 'Voltar' e 'Orixás e Vida' */
+    .top-bar {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0.75rem 1.25rem 0.75rem;
+      color: #FFFFFF;
+    }
+
+    .btn-voltar {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-voltar:hover {
+      opacity: 0.8;
+    }
+
+    .top-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Cartão Central Creme */
+    .content-card {
+      background-color: var(--card-bg);
+      width: 100%;
+      max-width: 900px;
+      border-radius: 4px;
+      padding: 3.5rem 2.5rem 4rem 2.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @media (max-width: 640px) {
+      .content-card {
+        padding: 2rem 1.25rem 2.5rem 1.25rem;
+      }
+    }
+
+    /* Título principal */
+    .main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: var(--title-blue);
+      text-transform: uppercase;
+      line-height: 1.2;
+      max-width: 680px;
+    }
+
+    /* Divisor com losango */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 1.5rem 0 1.25rem 0;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 40px;
+      background-color: rgba(107, 85, 70, 0.3);
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    /* Subtítulo explicativo */
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 620px;
+      margin-bottom: 3rem;
+    }
+
+    /* Grade de 2 colunas com os Orixás */
+    .orixas-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+      row-gap: 0;
+    }
+
+    @media (max-width: 768px) {
+      .orixas-grid {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+      }
+    }
+
+    /* Cada linha de Orixá */
+    .orixa-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 0.5rem;
+      border-bottom: 1px solid var(--border-item);
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .orixa-item:hover {
+      background-color: rgba(107, 85, 70, 0.06);
+      padding-left: 0.85rem;
+    }
+
+    .orixa-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Ícone / Símbolo */
+    .orixa-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .orixa-name {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="top-bar">
+    <a href="index.html" class="btn-voltar">Voltar</a>
+    <span class="top-tag">Orixás e Vida</span>
+  </header>
+
+  <!-- Cartão Central -->
+  <main class="content-card">
+    <h1 class="main-title">
+      O que os Orixás têm em comum com a vida?
+    </h1>
+
+    <div class="divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-diamond"></span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p class="subtitle">
+      Conheça diferentes Orixás, seus símbolos, elementos e características, observando suas relações com a natureza e a vida.
+    </p>
+
+    <!-- Lista dos 10 Orixás em duas colunas -->
+    <div class="orixas-grid">
+      <!-- Coluna 1 -->
+      <div class="column">
+        <a href="#bara" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">🔱</span>
+            <span class="orixa-name">Bará</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="#ogum" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">⚔️</span>
+            <span class="orixa-name">Ogum</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="#oya" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">🌪️</span>
+            <span class="orixa-name">Oya</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="#xango" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">⚖️</span>
+            <span class="orixa-name">Xangô</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="#ode" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">🏹</span>
+            <span class="orixa-name">Odé</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+      </div>
+
+      <!-- Coluna 2 -->
+      <div class="column">
+        <a href="#ossanha" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">🌿</span>
+            <span class="orixa-name">Ossanha</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="#xapana" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">🌾</span>
+            <span class="orixa-name">Xapanã</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="#ibeji" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">🍯</span>
+            <span class="orixa-name">Ibeji</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="#oxum" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">✨</span>
+            <span class="orixa-name">Oxum</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+
+        <a href="#iemanja" class="orixa-item">
+          <div class="orixa-info">
+            <span class="orixa-icon">🌊</span>
+            <span class="orixa-name">Iemanjá</span>
+          </div>
+          <span class="chevron">›</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

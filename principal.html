@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oridian — Orixás e Vida</title>
+<link rel="stylesheet" href="principal.css">
+
+</head>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --card-bg: #F8F3EA;             /* Fundo creme do card central */
+      --text-main: #231811;           /* Texto escuro principal */
+      --text-muted: #6B5546;          /* Texto secundário */
+      --title-blue: #283F66;          /* Tom azul escuro elegante do título */
+      --border-item: rgba(107, 85, 70, 0.18);
+      --accent: #B2582A;              /* Tom terracota do losango */
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Karla", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem 3rem 1rem;
+      position: relative;
+      color: var(--text-main);
+
+      /* ======================================================== */
+      /* FUNDO DE FOLHAS: Troque pela sua foto local (ex: 'folhas.jpg') */
+      /* ======================================================== */
+      background: 
+        linear-gradient(rgba(20, 30, 15, 0.60), rgba(20, 30, 15, 0.65)),
+        url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2000&auto=format&fit=crop') 
+        no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Barra Superior com 'Voltar' e 'Orixás e Vida' */
+    .top-bar {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0.75rem 1.25rem 0.75rem;
+      color: #FFFFFF;
+    }
+
+    .btn-voltar {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-voltar:hover {
+      opacity: 0.8;
+    }
+
+    .top-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Cartão Central Creme */
+    .content-card {
+      background-color: var(--card-bg);
+      width: 100%;
+      max-width: 900px;
+      border-radius: 4px;
+      padding: 3.5rem 2.5rem 4rem 2.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @media (max-width: 640px) {
+      .content-card {
+        padding: 2rem 1.25rem 2.5rem 1.25rem;
+      }
+    }
+
+    /* Título principal */
+    .main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: var(--title-blue);
+      text-transform: uppercase;
+      line-height: 1.2;
+      max-width: 680px;
+    }
+
+    /* Divisor com losango */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 1.5rem 0 1.25rem 0;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 40px;
+      background-color: rgba(107, 85, 70, 0.3);
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    /* Subtítulo explicativo */
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 620px;
+      margin-bottom: 3rem;
+    }
+
+    /* Grade de 2 colunas com os Orixás */
+    .orixas-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+      row-gap: 0;
+    }
+
+    @media (max-width: 768px) {
+      .orixas-grid {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+      }
+    }
+
+    /* Cada linha de Orixá */
+    .orixa-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 0.5rem;
+      border-bottom: 1px solid var(--border-item);
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .orixa-item:hover {
+      background-color: rgba(107, 85, 70, 0.06);
+      padding-left: 0.85rem;
+    }
+
+    .orixa-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Ícone / Símbolo */
+    .orixa-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .orixa-name {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+</style>
+
+<body class="principal-body">
+
+<header class="cabecalho">
+  <div>
+    <a href="index.html">Voltar&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</a>
+    <span>ORIXÁS E A VIDA</span>
+  </div>
+</header>
+
+<main class="folha">
+  
+<section class="hero">
+  <h1>O que os Orixás têm em comum com a vida?</h1>
+  
+  <div class="divisor">― ◆ ―</div>
+  <div class="descricao">
+    Conheça diferentes Orixás, seus símbolos, elementos e características,
+    observando suas relações com a natureza e a vida.
+  </div>
+</section>
+
+<section class="lista">
+
+<div class="coluna">
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone bará.png" alt="" ></span><span class="teste">Bará</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    
+    <section class="observacao">
+      <img class="imagem-retrato" src="Imagens dos Orixás/Bará.png" alt="">
+    
+    <br>
+    <br>
+    <p>&emsp;&emsp;Bará é o primeiro e mais indispensável Orixá cultuado no Batuque do Rio Grande do Sul, senhor das encruzilhadas, do movimento, do comércio, da sexualidade sagrada e da comunicação. <br> &emsp;&emsp; Diferente do conceito de Exu em outras tradições, no Batuque Bará é assentado e cultuado como Orixá de cabeça em diversas qualidades: Bará Lodê, Bará Lanã, Bará Adague e Bará Agelú.
+      
+<br>
+<br>
+<ul>
+<li><strong>Saudação:</strong> Alúpo ou Lalúpo (comunicante).</li>
+<li><strong>Dia da Semana:</strong> Segunda-feira (Barás Elebará, Lodê, Lanã e Adague), sexta-feira (Bará Agelu);</li>
+Número: 7 e seus múltiplos.
+<li><strong>Cor:</strong> vermelha.</li>
+<li><strong>Oferenda:</strong> Pipoca, milho torrado, três ou sete batatas inglesas fritas no (azeite de dendê), opeté de batata inglesa.</li>
+<li><strong>Ferramentas:</strong> Corrente, chave, tridente, foice, moedas e búzios.</li>
+<li><strong>Ave:</strong> Galo vermelho.</li>
+<li><strong>Lugares na natureza:</strong> Encruzilhadas de qualquer lugar (matas, cemitérios, praias...).</li>
+</ul>
+<br>
+</p>
+</section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone ogum.png" alt=""></span><span class="teste">Ogum</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+    <img class="imagem-retrato" src="Imagens dos Orixás/Ogum.png" alt="">
+    <br>
+<br>
+    <p>&emsp;&emsp;O dono do ferro e de todos os seus derivados, como armas e ferramentas. Também é dono da bebida alcoólica e é considerado o senhor da guerra. É esposo de Iansã, que o traiu com Xangô após embebedá-lo com atã (bebida de ogum). Por ser o dono do "obé" (faca), sem ele não tem como outros orixás serem feitos. <br> &emsp;&emsp;Qualquer sacerdote de Orixá tem que ter Ogum em seus assentamentos, pois este é o dono do axé das facas. Por ser dono das armas, é invocado para vencer demandas. Pela mesma razão é o protetor dos policiais e dos soldados. Qualidades de Ogum:  Ogum Avagã, Ogum Onira e Ogum Adiolá.
+    <br>
+<br>
+      <ul>
+      <li><strong>Saudação:</strong> Ogunhê!</li>
+      <li><strong>Dia da semana:</strong> Quinta-feira.</li>
+      <li><strong>Número:</strong> 7 e seus múltiplos.</li>
+      <li><strong>Cor:</strong> Vermelho e verde.</li>
+      <li><strong>Oferenda:</strong> Uma costela de boi com 3, 5 ou 7 ripas, Nhame Nhame (farinha de mandioca com azeite de dendê), Pipoca, uma laranja.</li>
+      <li><strong>Ferramentas:</strong> Espada, lança, bigorna, escudo, capacete, ferradura, martelo, marreta, enxada, ancinho, alicate, bisturi, serrote, revólver. Os seus metais são ferro, aço e chumbo, e a sua pedra é o diamante.</li>
+      <li><strong>Ave:</strong> Galo vermelho.</li>
+      <li><strong>Lugares na natureza:</strong> Campos, matas e encruzilhadas.</li>
+    </ul>
+    <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone oya.png" alt=""></span><span class="teste">Oya</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+     
+    <img class="imagem-retrato" src="Imagens dos Orixás/Oyá.png" alt="" height="155px">
+     <br>
+<br>
+    <p>&emsp;&emsp;Orixá dos ventos e das tempestades, foi esposa de Ogum, o qual deixou por amor a Xangô; Dentre os os Orixás femininos é considerada uma das mais guerreiras, junto com Obá. Oyá é tradicionalmente conhecida como uma manifestação jovem, sendo o nome Iansã (que sopra o vento), conhecida como sua forma mais madura e muito utilizada também na Umbanda popular. É o primeiro Orixá feminino a ser cultuada na hierarquia do Batuque em todas as Nações. <br> &emsp;&emsp;Também rege a sexualidade feminina e, por conseguinte, a sedução e as paixões. É a “dona do teto” e da panela, portanto, para os batuqueiros, quem tem Oyá nunca fica desabrigado, e nem passa fome. Pelo fato de dominar os Eguns, é sempre invocada quando o problema se trata de uma possível perturbação causada por estes espíritos não evoluídos.
+    <br>
+<br>
+      <ul>
+      <li><strong>Saudação:</strong> Eparrey!</li>
+      <li><strong>Dia da semana:</strong> Terça-feira.</li>
+      <li><strong>Número:</strong> 7 e seu múltiplos.</li>
+      <li><strong>Cor:</strong> Vermelho e branco, dando ênfase ao vermelho.</li>
+      <li><strong>Oferenda:</strong> Acarajé frito no azeite de dendê, batata-doce, maçãs vermelhas, pipoca e doces de batata-doce ou abóbora.</li>
+      <li><strong>Ferramentas:</strong> Espada, eruexim (ou eruesxim), chifres de búfalo, raios e faíscas, cálice ou taça de cobre, adê (coroa) e braceletes.</li>
+      <li><strong>Ave:</strong> Galinha vermelha.</li>
+      <li><strong>Lugares na natureza:</strong> Bambuzal, campos abertos e descampados.</li>
+    </ul>
+    <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone xango.png" alt=""></span><span class="teste">Xangô</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+    &emsp;&emsp;&emsp;&emsp;&emsp;<img class="imagem-retrato"  src="Imagens dos Orixás/xangô.png" alt="" height="155px">
+    <br>
+<br>
+    <p>&emsp;&emsp;Xangô é considerado o Rei de várias Nações. No Batuque do Rio Grande do Sul, as Nações de Oyó e de Cabinda o têm como seu Rei supremo. Talvez daí venha sua grande importância dentro do ritual, pois a principal dança, o Alujá, é dedicada a Xangô, como coroamento das obrigações de quatro patas realizadas nas Nações.
+      <br>&emsp;&emsp;Além de ser o dono da Balança (cassum), é considerado o pai dos Ibejis, sendo também um dos regentes dos Eguns no Batuque. A Balança é um importante ritual realizado durante determinadas obrigações, especialmente aquelas que envolvem sacrifícios de quatro patas. Nela, os participantes formam uma roda e unem-se pelas mãos, em um momento de grande força e responsabilidade religiosa. A Balança representa o equilíbrio, a união e a confirmação das obrigações realizadas, estando diretamente relacionada à justiça e ao princípio de equilíbrio representado por Xangô.
+       <br>&emsp;&emsp;Durante a Balança, a presença de Xangô é imprescindível, pois é ele quem traz a harmonia e a força necessárias para a confirmação das obrigações que estão sendo realizadas. É considerado o Orixá da justiça, do equilíbrio e também da escrita.
+       <br>
+<br>
+       <ul>
+        <li><strong>Saudação:</strong> Kao Kabecile!</li>
+        <li><strong>Dia da semana:</strong> Terça-feira.</li>
+        <li><strong>Número:</strong> 6 e seus múltiplos.</li>
+        <li><strong>Cor:</strong> Vermelho e branco , dando ênfase ao branco.</li>
+        <li><strong>Oferenda:</strong> Amalá (mistura de mel com quiabo).</li>
+        <li><strong>Ferramentas:</strong> Machado de dois fios e um fio, livro, caneta, pilão e balança.</li>
+        <li><strong>Ave:</strong> Galo branco.</li>
+        <li><strong>Lugares na natureza:</strong> Pedreira.</li>
+       </ul>
+    <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone odé.png" alt=""></span><span class="teste">Odé</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+    &emsp;&emsp;&emsp;<img class="imagem-retrato" src="Imagens dos Orixás/Odé.png" alt="" height="155px">
+     <br>
+<br>
+    <p>&emsp;&emsp;Odé é o orixá das matas e florestas onde vive a caçar. É o protetor dos caçadores e seu nome deriva desta palavra. Seus filhos são espertos, rápidos e atentos. É o Orixá da fartura e vive com a Orixá Otim.  <br> &emsp;&emsp;Em grande parte dos itãs (lendas), aparece como o irmão caçula de Bará e Ogum, considerado na África antiga, o Rei de Ketu. Apesar de ser o grande caçador e arqueiro entre os Orixás, nos cultos puramente africanos, suas oferendas eram devolvidas à natureza, pois é considerado o protetor dos animais. 
+       <br>
+<br>
+      <ul>
+        <li><strong>Saudação:</strong> Okebambo!</li>
+        <li><strong>Dia da semana:</strong> Segunda-feira.</li>
+        <li><strong>Número:</strong> 7 e seus múltiplos.</li>
+        <li><strong>Cor:</strong> Azul marinho.</li>
+        <li><strong>Oferenda:</strong> Bisteca de porco frita com mel, espiga de milho torrada e frutas, aoro (farinha de milho com mel).</li>
+        <li><strong>Ferramentas:</strong>Ofá (Arco e Flecha), lança de caça, bolinha de gude e  estilingue.</li>
+        <li><strong>Ave:</strong> Galo pintado ou carijó.</li>
+        <li><strong>Lugares na natureza:</strong> Matas e florestas.</li>
+      </ul>
+      <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone obá.png" alt=""></span><span class="teste">Obá</span><b>›</b>
+  </button>
+  <div class="dropdown">
+     <section class="observacao">
+    &emsp;&emsp;&emsp;<img class="imagem-retrato" src="Imagens dos Orixás/Obá.png" alt="" height="155px">
+     <br>
+<br>
+    <p>&emsp;&emsp;Obá é a Orixá associada às lutas e de grande virilidade feminina. Seu culto é cheio de tabus, principalmente para os mais antigos. Não é muito fácil encontrar filhas(os) de Obá. Obá é tratada como uma orixá da justiça e das águas revoltas, Orixá das rodas e do corte. <br> &emsp;&emsp;Obá foi uma das três esposas de Xangô, na qual diz a lenda que ao tentar agradar o marido, foi convencida por Oxum a cortar sua orelha. Em uma das rezas de Obá, dança-se com uma das mãos nas orelhas em homenagem a este itã (lenda).
+     <br>
+<br>
+      <ul>
+      <li><strong>Saudação:</strong> Exó!</li>
+      <li><strong>Dia da semana:</strong> Segunda-feira.</li>
+      <li><strong>Número:</strong> 7 e seus múltiplos.</li>
+      <li><strong>Cor:</strong> Rosa ou laranja.</li>
+      <li><strong>Oferenda:</strong> Canjica branca com canjica amarela e tempero verde, abacaxi.</li>
+      <li><strong>Ferramentas:</strong> Navalha de metal (sua ferramenta principal e mais emblemática), orelha de metal (em alusão ao seu mito mais conhecido), espada de metal, escudo de metal, timão de metal e brinco.</li>
+      <li><strong>Ave:</strong> Galinha cinza</li>
+      <li><strong>Lugares na natureza:</strong> Águas doces revoltas, enchentes, redemoinhos de água e as quedas d'água (cachoeiras).</li>
+    </ul>
+      <br>
+   </p>
+   </section>
+  </div>
+</article>
+
+</div>
+
+<div class="coluna">
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone osanha.png" alt=""></span><span class="teste">Ossanha</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+    &emsp;&emsp;&emsp;<img class="imagem-retrato" src="Imagens dos Orixás/Ossanhã.png" alt="" height="155px">
+    <br>
+<br>
+    <p>&emsp;&emsp;Ossanha é o médico das Nações que compõem o Batuque. É o dono das plantas medicinais e seus estudos. Sua importância é fundamental nos ritos africanos: desde uma simples lavação de cabeça até o assentamento de Orixás começam com o uso de suas ervas, e Ossanha é o senhor das folhas. <br> &emsp;&emsp;A este Orixá pertencem todas as ervas e folhas, chás e vegetações pertencem a Ossanha: é ele quem libera a propriedade mágica das folhas nos rituais dos Orixás.
+    <br>
+<br>
+      <ul>
+      <li><strong>Saudação:</strong> Ewé ó!</li>
+      <li><strong>Dia da semana:</strong> Segunda-feira.</li>
+      <li><strong>Número:</strong> 7 e seus múltiplos.</li>
+      <li><strong>Cor:</strong> Verde e amarelo ou Verde e branco.</li>
+      <li><strong>Oferenda:</strong> Aoro (farinha de milho com mel), opete de batata em formato de pé e folha de  mamona.</li>
+      <li><strong>Ferramentas:</strong> Opé Ossanha (haste central com folhas e o pássaro), tartaruga de metal, par de muletas (ou bengalas de ferro) e bisturi (ou navalha).</li>
+      <li><strong>Ave:</strong> Galo cinza.</li>
+      <li><strong>Lugares na natureza:</strong> Mata fechada.</li>
+    </ul>
+      <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone xapanã.png" alt=""></span><span class="teste">Xapanã</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+    <img class="imagem-retrato" src="Imagens dos Orixás/Xapanã.png" alt="">
+    <br>
+<br>
+    <p>&emsp;&emsp;Xapanã no Batuque é o Orixá da saúde e da doença, da vida e da morte. Esse Orixá tem o poder de manifestar tanto a doença quanto a cura da doença. Xapanã vem de Sànpònná (fom), idioma do povo jeje do antigo Daomé, atual Benin, que significa Dono da Terra. Muitos o colocam como Orixá do cemitério e associado à morte. <br>&emsp;&emsp;O grande guerreiro dos jejes o temia porque além das guerras, trazia as epidemias e doenças e, por conta disso, nas religiões afro-brasileiras esse Orixá ficou muito vinculado ao lado de grandes catástrofes. No Batuque, é o dono da vassoura, com que varre os males dos nossos caminhos. <br>&emsp;&emsp;É o legítimo dono da limpeza. Na maioria dos trabalhos de religião que envolvam limpezas das mais complexas, sempre Xapanã é reverenciado. 
+      <br>
+<br>
+      <ul>
+        <li><strong>Saudação:</strong> Abau!</li>
+        <li><strong>Dia da semana:</strong> Quarta-feira.</li>
+        <li><strong>Número:</strong> 7 e seus múltiplos.</li>
+        <li><strong>Cor:</strong> Vermelho e preto ou lilás.</li>
+        <li><strong>Oferenda:</strong> Mistura de milho, feijão preto e amendoim torrado, junto com o opetê de batata cravejado com esses grãos.</li>
+        <li><strong>Ferramentas:</strong> Vassoura de ferro, corrente de ferro e xaxará.</li>
+        <li><strong>Ave:</strong> Galo vermelho ou carijó escuro.</li>
+        <li><strong>Lugares na natureza:</strong> Cruzeiro do cemitério (calunga pequena); matas densas, fechadas e isoladas; campos abertos; terras secas/barrentas  (onde o solo é rústico) e encruzilhadas de mata.</li>
+      </ul>
+      <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone ibejis.png" alt=""></span><span class="teste">Ibeji</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+    <img class="imagem-retrato" src="Imagens dos Orixás/ibeji.png" alt="">
+    <br>
+<br>
+    <p>&emsp;&emsp;São os orixás gêmeos, eles são cultuados como qualidades de seus pais, Oxum e Xangô. Tanto Xangô Agandju Ibêji, quanto Oxum Pandá Ibêji, recebem as oferendas e pedidos de quem precisa de suas preces. <br> &emsp;&emsp;Ibêji mostra que todas as coisas, em todas as circunstâncias, têm dois lados e que a justiça só pode ser feita se as duas medidas forem pesadas, se os dois lados forem ouvidos.
+      <br>
+<br>
+      <ul>
+        <li><strong>Saudação:</strong> Oni Beijada!</li>
+        <li><strong>Dia da semana:</strong> Terça-feira ou sábado.</li>
+        <li><strong>Número:</strong> 6 e seus múltiplos ou 8 se seus múltiplos.</li>
+        <li><strong>Cor:</strong> Todas as cores, menos o preto.</li>
+        <li><strong>Oferenda:</strong> Amalá doce.</li>
+        <li><strong>Ferramentas:</strong> Brinquedos, mamadeiras, casal de crianças.</li>
+        <li><strong>Ave:</strong> Galo branco e ou galinha amarela.</li>
+        <li><strong>Lugares na natureza:</strong> Praças públicas e jardins floridos (locais com grama, árvores baixas e onde crianças brincam), praias de água doce ou salgada com areia clara.</li>
+      </ul>
+      <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone oxum.png" alt=""></span><span class="teste">Oxum</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+    &emsp;&emsp;&emsp;<img class="imagem-retrato" src="Imagens dos Orixás/Oxum.png" alt="" height="155px">
+    <br>
+<br>
+    <p>&emsp;&emsp;Oxum significa "águas". Na verdade, não existe um nome exato para a tradução de seu nome dentro do grupo linguístico latino. É representada pela riqueza, ouro e águas doces. Rege a fecundidade feminina, protege o feto e a gestação. Mulheres grávidas ou que querem engravidar recorrem sempre à Oxum para que lhe dê proteção durante todo processo de crescimento de seus filhos. Em grande parte, ela se apresenta maternal, receptiva, mas também possui seu lado guerreiro e altivo. <br> &emsp;&emsp;Oxum também é responsável dentro da nação pela Mesa de Ibeji, juntamente com Xangô. Esta é uma das principais obrigações de aprontamento para que os filhos tenham uma vida doce e próspera em sua nova jornada. Oxum cuida de seus filhos na maternidade. Existe uma lenda que fala que quando ela ganha os filhos, quem cria é Iemanjá, mãe guerreira nunca desampara. 
+      <br>
+<br>
+      <ul>
+        <li><strong>Saudação:</strong> Ora yeye o!</li>
+        <li><strong>Dia da semana:</strong> Sábado.</li>
+        <li><strong>Número:</strong> 8 e seus múltiplos.</li>
+        <li><strong>Cor:</strong> Amarelo ou dourado.</li>
+        <li><strong>Oferenda:</strong> Canjica amarela, quindim, mamão, melão.</li>
+        <li><strong>Ferramentas:</strong> Abebé (espelho de metal dourado, frequentemente adornado com desenhos de coração ou peixe), adê (coroa trabalhada em metal dourado), braceletes e pulseiras de metaI, idés (argolas de metal); peixe de metal e coração de metal.</li>
+        <li><strong>Ave:</strong> Galinha amarela.</li>
+        <li><strong>Lugares na natureza:</strong> Cachoeiras (quedas d'água doces), rios e riachos de águas calmas.</li>
+      </ul>
+      <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone iemanjá.png" alt=""></span><span class="teste">Iemanjá</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+    &emsp;&emsp;&emsp;<img class="imagem-retrato" src="Imagens dos Orixás/Iemanjá.png" alt="" height="155px">
+    <br>
+<br>
+    <p>&emsp;&emsp;Iemanjá (em iorubá) significa filha do peixe. No Batuque, é considerada a divindade das águas salgadas, dos mares e oceanos, Orixá que gera o movimento das águas e protetora da vida. Também é considerada a Orixá do pensamento e é por este motivo que os adeptos ao Batuque recorrem a ela em busca de equilíbrio diante de problemas emocionais e de instabilidade. Enquanto Oxum está mais presente na energia da fecundidade, Iemanjá tem sua força na vida, em sua manutenção e consciência. Senhora dos lares, traz paz, proteção e harmonia para toda a família.
+        <br>&emsp;&emsp;Em algumas tradições do Batuque, Nanã é compreendida e cultuada como uma qualidade de Iemanjá, relacionada às águas mais profundas e paradas, à ancestralidade e à sabedoria dos mais velhos. Nessa manifestação, a energia de Iemanjá assume características ligadas à antiguidade e aos ciclos da vida, sendo o lilás a cor associada a essa qualidade.
+    <br>
+<br>
+        <ul>
+      <li><strong>Dia da semana:</strong> Sábado.</li>
+      <li><strong>Número:</strong> 8 e seus múltiplos.</li>
+      <li><strong>Cor:</strong> Azul claro ou lilás (para nanã).</li>
+      <li><strong>Oferenda:</strong> Canjica branca, cocada, uva verde, melância.</li>
+      <li><strong>Ferramentas:</strong> Abebé (espelho de metal prateado, frequentemente adornado com desenhos de peixe), adê (coroa trabalhada em metal prateado), braceletes e pulseiras de metaI, idés (argolas de metal), peixe de metal, estrela do mar de metal, timão, âncora.</li>
+      <li><strong>Ave:</strong> Galinha branca.</li>
+      <li><strong>Lugares na natureza:</strong> Mar de água salgada.</li>
+    </ul>
+        <br>
+    </p>
+    </section>
+  </div>
+</article>
+
+<article class="orixa">
+  <button class="orixa-botao" type="button" aria-expanded="false">
+    <span class="icone"><img class="iconesSemfundo" src="Imagens icones fundo transparente/Icone oxalá.png" alt=""></span><span class="teste">Oxalá</span><b>›</b>
+  </button>
+  <div class="dropdown">
+    <section class="observacao">
+      
+    &emsp;&emsp;&emsp;<img class="imagem-retrato" src="Imagens dos Orixás/Oxalá.jpg" alt="" height="155px">
+    <br>
+<br>
+    <p >&emsp;&emsp;Pai de todos os Orixás e dos mortais, Oxalá é um dos mais respeitados Orixás nas Nações africanas. Está ligado à criação, à vida, à paz, à sabedoria e à harmonia espiritual. É aquele que representa a serenidade e o equilíbrio, sendo associado à criação e à administração do Universo.
+     <br>&emsp;&emsp;No Batuque, Oxalá manifesta-se por diferentes qualidades, que representam diferentes momentos e aspectos de sua força. Sua energia está relacionada à pureza, à paciência, à fé e à elevação espiritual. Como grande pai, Oxalá traz consigo o princípio da conciliação e da harmonia, lembrando que a verdadeira força também pode se manifestar através da calma e da sabedoria.
+        <br>&emsp;&emsp;Ao Oxalá de Orumiláia pertence a visão espiritual e, como consequência, o jogo de búzios, através do qual são buscadas orientações e respostas para os caminhos da vida. Oxalá representa, assim, a ligação com o sagrado e com aquilo que transcende o mundo material.
+    <br>
+<br>
+        <ul >
+      <li><strong>Saudação:</strong> Epaô Babá!</li>
+      <li><strong>Dia da semana:</strong> Domingo.</li>
+      <li><strong>Número:</strong> 8 e seus múltiplos.</li>
+      <li><strong>Cor:</strong> Branco.</li>
+      <li><strong>Oferenda:</strong> Canjica branca, cocada e merengue.</li>
+      <li><strong>Ferramentas:</strong> Joias em prata, caramujo (ebi), sol, cajado, pomba de prata, moedas e búzios. Para Oxalá de Orumiláia, acrescentam-se olhos de prata.</li>
+      <li><strong>Ave:</strong> Galinha branca.</li>
+      <li><strong>Lugares na natureza:</strong> Praia.</li>
+    </ul>
+        <br>
+   </p>
+  </section>
+  </div>
+</article>
+
+</div>
+</section>
+
+<section >
+  
+</section>
+
+<footer>
+  <span class="footer"> Orixá e Vida. Todos os direitos reservados.</span>
+</footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

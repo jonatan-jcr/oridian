@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oridian</title>
+  
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #F7F1E3;                 /* Tom exato do fundo da imagem */
+      --primary: #4A1A10;            /* Tom dos traços do emblema */
+      --text: #341208;
+      --muted: #73503F;
+      --border: rgba(74, 26, 16, 0.2);
+      --accent: #8E3E26;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Karla", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Área central de conteúdo */
+    main {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 1200px;
+      width: 100%;
+      z-index: 1;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    /* Imagem ampliada e proporcional */
+    .emblem-img {
+      width: 100%;
+      max-width: min(1150px, 95vw);
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+
+    /* Divisor ornamental */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 1.5rem;
+    }
+
+    .divider-line {
+      height: 1.5px;
+      width: 90px;
+      background-color: var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .divider-line { width: 160px; }
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    /* Frase de boas-vindas */
+    .quote {
+      margin-top: 1.5rem;
+      max-width: 620px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .quote { font-size: 1.25rem; }
+    }
+
+    /* Botão Entrar */
+    .enter-btn {
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .icon-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .icon-circle svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-text {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: var(--muted);
+      transition: color 0.3s ease;
+    }
+
+    .enter-btn:hover .icon-circle {
+      background-color: var(--primary);
+      color: var(--bg);
+    }
+
+    .enter-btn:hover .icon-circle svg {
+      transform: translateY(3px);
+    }
+
+    .enter-btn:hover .btn-text {
+      color: var(--primary);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  
+</head>
+
+<body>
+
+  <!-- Conteúdo Central sem bordas na tela -->
+  <main>
+    <img
+      src="emblema.png"
+      alt="Símbolos ancestrais em círculo ao redor do nome Oridian"
+      class="emblem-img"
+    />
+
+    
+
+    <p class="quote">
+      Onde a memória dos ancestrais encontra o caminho de hoje.
+    </p>
+
+    <a href="principal.html" class="enter-btn" aria-label="Entrar no site">
+      <span class="icon-circle">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </span>
+      <span class="btn-text">Entrar</span>
+    </a>
+  </main>
+
+</body>
+</html>
