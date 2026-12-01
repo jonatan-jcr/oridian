@@ -29,7 +29,7 @@ h1 {
   font-family: "Imperial Script", cursive;
   margin-left: 10px;
   font-size: 30px;
-  color:#06458f
+  color:#06458f#563e36
 }
 
 ul {
@@ -52,7 +52,7 @@ ul {
 }
 
 .cabecalho a{
-  color:#fff;
+  color: #f3ede0;
   text-decoration:none;
   font-size:23px;
   font-weight:bold;
@@ -60,7 +60,7 @@ ul {
 }
 
 .cabecalho span{
-  color:#fff;
+  color:#f3ede0;
   font:15px Arial,sans-serif;
   font-weight:bold;
   letter-spacing:2px;
@@ -193,6 +193,10 @@ ul {
   text-align: justify;
   font:14px Arial,sans-serif;
 
+}
+
+.video {
+margin-left: 60px;
 }
 
 .footer{
