@@ -166,6 +166,7 @@
     }
   </style>
   
+  <link rel="stylesheet" href="acessibilidade.css" />
 </head>
 
 <body>
@@ -195,5 +196,32 @@
     </a>
   </main>
 
+
+  <!-- Ferramentas de acessibilidade: leitura do conteúdo -->
+  <div class="acessibilidade" aria-label="Ferramentas de acessibilidade">
+    <button class="acessibilidade__toggle" id="accessibilityToggle"
+      type="button" aria-expanded="false" aria-controls="accessibilityPanel"
+      aria-label="Abrir ferramentas de acessibilidade">
+      <img src="icone-acessibilidade.png" alt="" aria-hidden="true">
+    </button>
+    <section class="acessibilidade__panel" id="accessibilityPanel"
+      aria-labelledby="accessibilityTitle" hidden>
+      <h2 id="accessibilityTitle">Acessibilidade</h2>
+      <p class="acessibilidade__hint">Ouça os textos e as descrições das imagens desta página.</p>
+      <button type="button" id="readPage">▶ Ouvir página</button>
+      <button type="button" id="pauseReading">Ⅱ Pausar</button>
+      <button type="button" id="resumeReading">▶ Continuar</button>
+      <button type="button" id="stopReading">■ Parar</button>
+      <label for="readingSpeed">Velocidade da voz</label>
+      <select id="readingSpeed">
+        <option value="0.8">Mais devagar</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.2">Mais rápido</option>
+      </select>
+      <p class="acessibilidade__status" id="readingStatus" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <script src="acessibilidade.js" defer></script>
 </body>
 </html>
