@@ -78,7 +78,7 @@ ul {
 }
 
 .hero{
-  padding:35px 0 40px;
+  padding:40px 0 40px;
   text-align:center;
 }
 
@@ -86,7 +86,7 @@ ul {
   margin:0;
   color:var(--azul);
   font-size:clamp(38px,5vw,54px);
-  line-height:.98;
+  line-height:.10;
   font-weight:normal;
 }
 
@@ -103,7 +103,7 @@ ul {
   color:#765f48;
   font-size:20px;
   line-height:1.5;
-  text-align: center;
+  text-align:justify
 }
 
 .lista{
